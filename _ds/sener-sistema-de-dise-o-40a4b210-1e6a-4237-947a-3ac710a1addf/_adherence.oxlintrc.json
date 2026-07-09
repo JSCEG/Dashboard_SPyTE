@@ -1,0 +1,521 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "assets/**",
+              "components/brand/**",
+              "components/charts/**",
+              "components/core/**",
+              "components/data/**",
+              "components/editorial/**",
+              "components/forms/**",
+              "components/maps/**",
+              "components/media/**",
+              "components/reference/**",
+              "lib/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Newsreader|Libre Franklin|IBM Plex Mono))/i]",
+        "message": "Font not provided by the design system. Available: Newsreader, Libre Franklin, IBM Plex Mono."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AcronymItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:sigla|def|key|ref|className|style|children)$/]",
+        "message": "<AcronymItem> doesn't accept that prop. Declared props: sigla, def."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|trend|style|key|ref|className|style|children)$/]",
+        "message": "<Badge> doesn't accept that prop. Declared props: children, tone, trend, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:positivo|proceso|critico|neutral)$/]",
+        "message": "<Badge> tone must be one of 'positivo' | 'proceso' | 'critico' | 'neutral'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Badge'] > JSXAttribute[name.name='trend'] > Literal[value!=/^(?:up|down)$/]",
+        "message": "<Badge> trend must be one of 'up' | 'down'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BibliographyEntry'] > JSXAttribute > JSXIdentifier[name!=/^(?:n|ref|key|ref|className|style|children)$/]",
+        "message": "<BibliographyEntry> doesn't accept that prop. Declared props: n, ref."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BulletItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:text|level|key|ref|className|style|children)$/]",
+        "message": "<BulletItem> doesn't accept that prop. Declared props: text, level."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|variant|color|size|disabled|iconLeft|iconRight|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: children, variant, color, size, disabled, iconLeft, iconRight, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:primary|secondary|ghost)$/]",
+        "message": "<Button> variant must be one of 'primary' | 'secondary' | 'ghost'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='color'] > Literal[value!=/^(?:guinda|dorado|esmeralda)$/]",
+        "message": "<Button> color must be one of 'guinda' | 'dorado' | 'esmeralda'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|md|lg)$/]",
+        "message": "<Button> size must be one of 'sm' | 'md' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChartSeries'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|data|color|type|axis|key|ref|className|style|children)$/]",
+        "message": "<ChartSeries> doesn't accept that prop. Declared props: name, data, color, type, axis."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChartSeries'] > JSXAttribute[name.name='type'] > Literal[value!=/^(?:bar|line)$/]",
+        "message": "<ChartSeries> type must be one of 'bar' | 'line'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ChecklistItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|note|checked|key|ref|className|style|children)$/]",
+        "message": "<ChecklistItem> doesn't accept that prop. Declared props: label, note, checked."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Chip'] > JSXAttribute > JSXIdentifier[name!=/^(?:tech|color|children|style|key|ref|className|style|children)$/]",
+        "message": "<Chip> doesn't accept that prop. Declared props: tech, color, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Chip'] > JSXAttribute[name.name='tech'] > Literal[value!=/^(?:fv|eo|hid|geo|cog|csp|h2|cc)$/]",
+        "message": "<Chip> tech must be one of 'fv' | 'eo' | 'hid' | 'geo' | 'cog' | 'csp' | 'h2' | 'cc'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute > JSXIdentifier[name!=/^(?:key|label|align|numeric|key|ref|className|style|children)$/]",
+        "message": "<DataTableColumn> doesn't accept that prop. Declared props: key, label, align, numeric."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DataTableColumn'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|right)$/]",
+        "message": "<DataTableColumn> align must be one of 'left' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EstadosMap'] > JSXAttribute > JSXIdentifier[name!=/^(?:mode|src|geojson|data|unit|colors|showLabels|width|height|background|legend|style|key|ref|className|style|children)$/]",
+        "message": "<EstadosMap> doesn't accept that prop. Declared props: mode, src, geojson, data, unit, colors, showLabels, width, height, background, legend, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='EstadosMap'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:region|choropleth)$/]",
+        "message": "<EstadosMap> mode must be one of 'region' | 'choropleth'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ExportButton'] > JSXAttribute > JSXIdentifier[name!=/^(?:getSvg|getInstance|onExport|filename|scale|label|style|key|ref|className|style|children)$/]",
+        "message": "<ExportButton> doesn't accept that prop. Declared props: getSvg, getInstance, onExport, filename, scale, label, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Figure'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|n|caption|source|ratio|rule|children|style|key|ref|className|style|children)$/]",
+        "message": "<Figure> doesn't accept that prop. Declared props: src, alt, n, caption, source, ratio, rule, children, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GalleryImage'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|caption|alt|span|key|ref|className|style|children)$/]",
+        "message": "<GalleryImage> doesn't accept that prop. Declared props: src, caption, alt, span."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Gauge'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|value|target|unit|label|caption|color|size|style|key|ref|className|style|children)$/]",
+        "message": "<Gauge> doesn't accept that prop. Declared props: variant, value, target, unit, label, caption, color, size, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Gauge'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:semi|ring|bar)$/]",
+        "message": "<Gauge> variant must be one of 'semi' | 'ring' | 'bar'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GCRData'] > JSXAttribute > JSXIdentifier[name!=/^(?:totalOficial|unidad|regiones|key|ref|className|style|children)$/]",
+        "message": "<GCRData> doesn't accept that prop. Declared props: totalOficial, unidad, regiones."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GlossaryItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:term|def|key|ref|className|style|children)$/]",
+        "message": "<GlossaryItem> doesn't accept that prop. Declared props: term, def."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|color|strokeWidth|title|style|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size, color, strokeWidth, title, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Kicker'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|marker|color|style|key|ref|className|style|children)$/]",
+        "message": "<Kicker> doesn't accept that prop. Declared props: children, marker, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Kicker'] > JSXAttribute[name.name='marker'] > Literal[value!=/^(?:dot|diamond|square|none)$/]",
+        "message": "<Kicker> marker must be one of 'dot' | 'diamond' | 'square' | 'none'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KPI'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|unit|label|delta|trend|variant|accent|style|key|ref|className|style|children)$/]",
+        "message": "<KPI> doesn't accept that prop. Declared props: value, unit, label, delta, trend, variant, accent, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KPI'] > JSXAttribute[name.name='trend'] > Literal[value!=/^(?:up|down)$/]",
+        "message": "<KPI> trend must be one of 'up' | 'down'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='KPI'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:plain|card)$/]",
+        "message": "<KPI> variant must be one of 'plain' | 'card'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Letterhead'] > JSXAttribute > JSXIdentifier[name!=/^(?:logo|flag|unidad|area|oficioNo|lugar|fecha|style|key|ref|className|style|children)$/]",
+        "message": "<Letterhead> doesn't accept that prop. Declared props: logo, flag, unidad, area, oficioNo, lugar, fecha, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MunicipiosMap'] > JSXAttribute > JSXIdentifier[name!=/^(?:mode|src|geojson|data|estado|unit|width|height|background|style|key|ref|className|style|children)$/]",
+        "message": "<MunicipiosMap> doesn't accept that prop. Declared props: mode, src, geojson, data, estado, unit, width, height, background, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MunicipiosMap'] > JSXAttribute[name.name='mode'] > Literal[value!=/^(?:estado|choropleth|region)$/]",
+        "message": "<MunicipiosMap> mode must be one of 'estado' | 'choropleth' | 'region'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfficialFooter'] > JSXAttribute > JSXIdentifier[name!=/^(?:lockup|address|phone|web|style|key|ref|className|style|children)$/]",
+        "message": "<OfficialFooter> doesn't accept that prop. Declared props: lockup, address, phone, web, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QRCode'] > JSXAttribute > JSXIdentifier[name!=/^(?:value|size|color|background|level|padding|frame|style|key|ref|className|style|children)$/]",
+        "message": "<QRCode> doesn't accept that prop. Declared props: value, size, color, background, level, padding, frame, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QRCode'] > JSXAttribute[name.name='level'] > Literal[value!=/^(?:L|M|Q|H)$/]",
+        "message": "<QRCode> level must be one of 'L' | 'M' | 'Q' | 'H'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Quote'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|quote|author|role|color|style|key|ref|className|style|children)$/]",
+        "message": "<Quote> doesn't accept that prop. Declared props: variant, quote, author, role, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Quote'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:bar|mark|centered|card)$/]",
+        "message": "<Quote> variant must be one of 'bar' | 'mark' | 'centered' | 'card'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RegionPart'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|value|color|pct|key|ref|className|style|children)$/]",
+        "message": "<RegionPart> doesn't accept that prop. Declared props: label, value, color, pct."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Separator'] > JSXAttribute > JSXIdentifier[name!=/^(?:color|variant|style|key|ref|className|style|children)$/]",
+        "message": "<Separator> doesn't accept that prop. Declared props: color, variant, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Separator'] > JSXAttribute[name.name='color'] > Literal[value!=/^(?:guinda|dorado|esmeralda|gris)$/]",
+        "message": "<Separator> color must be one of 'guinda' | 'dorado' | 'esmeralda' | 'gris'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Separator'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:diamond|dot|solid|hair)$/]",
+        "message": "<Separator> variant must be one of 'diamond' | 'dot' | 'solid' | 'hair'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SocialLinks'] > JSXAttribute > JSXIdentifier[name!=/^(?:networks|handle|handleUrl|color|size|gap|style|key|ref|className|style|children)$/]",
+        "message": "<SocialLinks> doesn't accept that prop. Declared props: networks, handle, handleUrl, color, size, gap, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TocItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:label|page|section|href|key|ref|className|style|children)$/]",
+        "message": "<TocItem> doesn't accept that prop. Declared props: label, page, section, href."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TechIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:tech|size|radius|label|color|style|key|ref|className|style|children)$/]",
+        "message": "<TechIcon> doesn't accept that prop. Declared props: tech, size, radius, label, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TextColumnBlock'] > JSXAttribute > JSXIdentifier[name!=/^(?:heading|body|img|imgAlt|key|ref|className|style|children)$/]",
+        "message": "<TextColumnBlock> doesn't accept that prop. Declared props: heading, body, img, imgAlt."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TimelineItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:year|label|color|key|key|ref|className|style|children)$/]",
+        "message": "<TimelineItem> doesn't accept that prop. Declared props: year, label, color, key."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TransmissionMap'] > JSXAttribute > JSXIdentifier[name!=/^(?:base|baseSrc|linesSrc|substationsSrc|lines|substations|geojson|width|height|background|legend|style|key|ref|className|style|children)$/]",
+        "message": "<TransmissionMap> doesn't accept that prop. Declared props: base, baseSrc, linesSrc, substationsSrc, lines, substations, geojson, width, height, background, legend, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TransmissionMap'] > JSXAttribute[name.name='base'] > Literal[value!=/^(?:estados|none)$/]",
+        "message": "<TransmissionMap> base must be one of 'estados' | 'none'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AcronymItem": {
+        "replaces": []
+      },
+      "Badge": {
+        "replaces": []
+      },
+      "BibliographyEntry": {
+        "replaces": []
+      },
+      "BulletItem": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "ChartSeries": {
+        "replaces": []
+      },
+      "ChecklistItem": {
+        "replaces": []
+      },
+      "Chip": {
+        "replaces": []
+      },
+      "DataTableColumn": {
+        "replaces": []
+      },
+      "EstadosMap": {
+        "replaces": []
+      },
+      "ExportButton": {
+        "replaces": []
+      },
+      "Figure": {
+        "replaces": []
+      },
+      "GalleryImage": {
+        "replaces": []
+      },
+      "Gauge": {
+        "replaces": []
+      },
+      "GCRData": {
+        "replaces": []
+      },
+      "GlossaryItem": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "Kicker": {
+        "replaces": []
+      },
+      "KPI": {
+        "replaces": []
+      },
+      "Letterhead": {
+        "replaces": []
+      },
+      "MunicipiosMap": {
+        "replaces": []
+      },
+      "OfficialFooter": {
+        "replaces": []
+      },
+      "QRCode": {
+        "replaces": []
+      },
+      "Quote": {
+        "replaces": []
+      },
+      "RegionPart": {
+        "replaces": []
+      },
+      "Separator": {
+        "replaces": []
+      },
+      "SocialLinks": {
+        "replaces": []
+      },
+      "TocItem": {
+        "replaces": []
+      },
+      "TechIcon": {
+        "replaces": []
+      },
+      "TextColumnBlock": {
+        "replaces": []
+      },
+      "TimelineItem": {
+        "replaces": []
+      },
+      "TransmissionMap": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--border-hair",
+      "--border-hairline",
+      "--color-accent",
+      "--color-accent-2",
+      "--font-display",
+      "--font-mono",
+      "--font-text",
+      "--fs-body",
+      "--fs-caption",
+      "--fs-display",
+      "--fs-kicker",
+      "--fs-micro",
+      "--fs-subtitle",
+      "--fs-title",
+      "--fw-bold",
+      "--fw-medium",
+      "--fw-regular",
+      "--fw-semibold",
+      "--lh-body",
+      "--lh-snug",
+      "--lh-tight",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-sm",
+      "--rule-brand",
+      "--sener-blanco",
+      "--sener-cian",
+      "--sener-dorado",
+      "--sener-dorado-soft",
+      "--sener-esmeralda",
+      "--sener-gris",
+      "--sener-gris-claro",
+      "--sener-guinda",
+      "--sener-guinda-dark",
+      "--sener-linea",
+      "--sener-linea-suave",
+      "--sener-negativo",
+      "--sener-papel",
+      "--sener-positivo",
+      "--sener-positivo-bg",
+      "--sener-resaltado-bg",
+      "--sener-tinta",
+      "--sep-diamond",
+      "--sep-indent",
+      "--sep-thickness",
+      "--shadow-card",
+      "--shadow-soft",
+      "--slide-pad-x",
+      "--slide-pad-y",
+      "--space-1",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--surface-card",
+      "--surface-page",
+      "--tec-cc",
+      "--tec-cog",
+      "--tec-csp",
+      "--tec-eo",
+      "--tec-fv",
+      "--tec-geo",
+      "--tec-h2",
+      "--tec-hid",
+      "--text-body",
+      "--text-faint",
+      "--text-muted",
+      "--text-strong",
+      "--tracking-kicker",
+      "--tracking-tight"
+    ],
+    "tokenKinds": {
+      "--sener-guinda": "color",
+      "--sener-guinda-dark": "color",
+      "--sener-dorado": "color",
+      "--sener-dorado-soft": "color",
+      "--sener-esmeralda": "color",
+      "--sener-cian": "color",
+      "--sener-tinta": "color",
+      "--sener-gris": "color",
+      "--sener-gris-claro": "color",
+      "--sener-papel": "color",
+      "--sener-linea": "color",
+      "--sener-linea-suave": "color",
+      "--sener-blanco": "color",
+      "--sener-positivo": "color",
+      "--sener-positivo-bg": "color",
+      "--sener-negativo": "color",
+      "--sener-resaltado-bg": "color",
+      "--tec-fv": "color",
+      "--tec-cc": "color",
+      "--tec-eo": "color",
+      "--tec-cog": "color",
+      "--tec-geo": "color",
+      "--tec-hid": "color",
+      "--tec-csp": "color",
+      "--tec-h2": "color",
+      "--color-accent": "color",
+      "--color-accent-2": "color",
+      "--text-strong": "font",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-faint": "font",
+      "--surface-page": "color",
+      "--surface-card": "color",
+      "--border-hairline": "color",
+      "--font-display": "font",
+      "--font-text": "font",
+      "--font-mono": "font",
+      "--fw-regular": "font",
+      "--fw-medium": "font",
+      "--fw-semibold": "font",
+      "--fw-bold": "font",
+      "--fs-display": "spacing",
+      "--fs-title": "spacing",
+      "--fs-subtitle": "spacing",
+      "--fs-kicker": "spacing",
+      "--fs-body": "spacing",
+      "--fs-caption": "spacing",
+      "--fs-micro": "spacing",
+      "--lh-tight": "font",
+      "--lh-snug": "font",
+      "--lh-body": "font",
+      "--tracking-kicker": "font",
+      "--tracking-tight": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--slide-pad-x": "spacing",
+      "--slide-pad-y": "spacing",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-pill": "radius",
+      "--border-hair": "color",
+      "--rule-brand": "color",
+      "--shadow-card": "shadow",
+      "--shadow-soft": "shadow",
+      "--sep-thickness": "spacing",
+      "--sep-diamond": "spacing",
+      "--sep-indent": "spacing"
+    },
+    "fontFamilies": [
+      "IBM Plex Mono",
+      "Libre Franklin",
+      "Newsreader"
+    ]
+  }
+}
