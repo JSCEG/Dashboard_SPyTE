@@ -988,7 +988,20 @@ class Component extends DCLogic {
 
   _initMap() {
     const L = window.L;
-    const map = L.map(this.mapRef.current, { zoomControl:false, preferCanvas:true, attributionControl:false })
+    // Limita la navegación al territorio mexicano (incluye islas del Pacífico).
+    // minZoom evita alejarse hasta mostrar el mundo y la viscosidad impide
+    // arrastrar el mapa fuera de estos límites.
+    const MEXICO_BOUNDS = L.latLngBounds([[14.0, -118.5], [33.5, -86.0]]);
+    this.MEXICO_BOUNDS = MEXICO_BOUNDS;
+    const map = L.map(this.mapRef.current, {
+      zoomControl:false,
+      preferCanvas:true,
+      attributionControl:false,
+      minZoom:5,
+      maxBounds:MEXICO_BOUNDS,
+      maxBoundsViscosity:1.0,
+      worldCopyJump:false
+    })
       .setView([23.6, -102], 5);
     this.map = map;
     L.control.zoom({ position:'topright' }).addTo(map);

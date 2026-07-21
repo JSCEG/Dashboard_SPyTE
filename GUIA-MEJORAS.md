@@ -56,6 +56,7 @@ Guía para saber **dónde y cómo operar cambios** en `Dashboard Geoespacial.dc.
 - [x] Buscador del header con respaldo de **direcciones**: sin coincidencia local → busca como dirección.
 - [x] Leyenda dinámica según capas activas (ya existía; documentada aquí).
 - [x] Responsivo: colapso progresivo del header (1180/1080/900), menú análisis como hoja inferior en móvil (≤820px).
+- [x] Navegación restringida a **México**: zoom mínimo 5 y límites rígidos para impedir desplazarse por el resto del mundo.
 
 ### Pendientes / siguientes pasos sugeridos
 - [x] Leyenda accesible en móvil — pestaña "Leyenda" en la tabbar (alterna `legendOn`).
