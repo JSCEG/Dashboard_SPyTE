@@ -144,8 +144,8 @@
       <div class="dg-basesep" style="width:1px;height:26px;background:#ECE8E2"></div>
       <button class="dg-util" onClick="{{ onRefresh }}" title="Actualizar datos" style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #ECE8E2;background:#fff;color:#1c1b1a;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap" style-hover="background:#FAF8F5">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0E8A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg><span class="dg-utxt">Actualizar datos</span></button>
-      <button class="dg-util" onClick="{{ onReset }}" title="Reiniciar vista" style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #ECE8E2;background:#fff;color:#1c1b1a;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap" style-hover="background:#FAF8F5">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6F6B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 1 9 9"/><path d="m8 16-5 0 0 5"/></svg><span class="dg-utxt">Reiniciar vista</span></button>
+      <button class="dg-util" onClick="{{ onReset }}" title="Nuevo análisis · limpiar mapa" style="display:flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #ECE8E2;background:#fff;color:#1c1b1a;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap" style-hover="background:#FAF8F5">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6F6B66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M3 12a9 9 0 1 1 9 9"/><path d="m8 16-5 0 0 5"/></svg><span class="dg-utxt">Nuevo análisis</span></button>
       <div style="position:relative">
         <button onClick="{{ onToggleExport }}" style="display:flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid #9B2247;background:#9B2247;color:#fff;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit" style-hover="background:#8E1F40">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Exportar
@@ -345,6 +345,30 @@
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9B2247" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:2px"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
                       <span style="font-size:11.5px;font-weight:600;color:#1c1b1a;line-height:1.35">{{ dr.label }}</span>
                     </button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;padding:9px;background:#fff;border:1px solid #ECE8E2;border-radius:9px">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:9px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:#6F6B66">Dataset del análisis</span>
+                <span style="flex:1"></span>
+                <button onClick="{{ onAnaChooseDataset }}" style="border:none;background:none;color:#9B2247;font-size:10.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:2px">Seleccionar o cargar</button>
+              </div>
+              <sc-if value="{{ anaNoDatasets }}" hint-placeholder-val="{{ true }}">
+                <div style="font-size:11px;color:#9A958E;line-height:1.4">No hay una fuente seleccionada. Puedes cargarla aquí y volverás automáticamente a elegir la ubicación.</div>
+              </sc-if>
+              <sc-if value="{{ anaHasDatasets }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:5px">
+                  <sc-for list="{{ anaDatasets }}" as="ads" hint-placeholder-count="1">
+                    <label style="display:flex;align-items:center;gap:8px;padding:6px 7px;border-radius:7px;background:#FAF8F5;cursor:pointer">
+                      <input type="checkbox" checked="{{ ads.active }}" onChange="{{ ads.onToggle }}" style="width:14px;height:14px;accent-color:#9B2247;cursor:pointer;flex:none">
+                      <span style="width:8px;height:8px;border-radius:50%;background:{{ ads.color }};flex:none"></span>
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px">
+                        <span style="font-size:11.5px;font-weight:700;color:#1c1b1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ ads.name }}</span>
+                        <span style="font-size:9.5px;color:#9A958E">{{ ads.status }}</span>
+                      </span>
+                    </label>
                   </sc-for>
                 </div>
               </sc-if>
@@ -1363,7 +1387,7 @@ class Component extends DCLogic {
     const tec = this._dsRowTech(row);
     const cap = (+row.capacidad_mw) || this._dsNum(row, /capacidad|^mw$/i);
     const kv  = (+row.tension_kv) || this._dsNum(row, /tensi[oó]n|(^|[^a-z])kv/i);
-    const est = row.estatus || this._dsField(row, /estatus|^status|etapa|situaci|estado del/i);
+    const est = row.estatus || this._dsField(row, /decisi[oó]n minuta/i) || this._dsField(row, /estatus|^status|etapa|situaci|estado del/i);
     const inv = (+row.inversion_mdp) || this._dsNum(row, /inversi[oó]n/i);
     const fol = row.clave_permiso || this._dsField(row, /folio|clave/i);
     const mun = row.municipio || this._dsField(row, /municipio/i);
@@ -1377,7 +1401,7 @@ class Component extends DCLogic {
       ['Estatus', est || '—'],
       [isProj?'Folio / clave':'Clave', fol || '—'],
       ['Fuente', row.fuente || ds.name],
-      ['Actualización', row.fecha_actualizacion || this._dsField(row, /actualizaci|^fecha/i) || '—'],
+      ['Actualización', row.fecha_actualizacion || this._dsField(row, /fecha decisi[oó]n minuta/i) || this._dsField(row, /actualizaci|^fecha/i) || '—'],
     ];
     if (inv) rows.splice(8, 0, ['Inversión', '$'+this._nf(inv)+' MDP']);
     // Campos adicionales del esquema (PVIRCE y similares) — sólo se agregan si existen
@@ -1429,6 +1453,10 @@ class Component extends DCLogic {
     let datasetsSync = null;
     if (cfg && cfg.type==='dataset' && this.state.datasets.some(d => d.target===key)) {
       datasetsSync = this.state.datasets.map(d => d.target===key ? { ...d, active: willOn } : d);
+    }
+    if (cfg && cfg.type==='dataset' && datasetsSync) {
+      this.setState({ layers, datasets:datasetsSync }, () => this._renderDataset({ target:key }));
+      return;
     }
 
     // Municipios: capa pesada → se prende/apaga por VISIBILIDAD del pane (nunca se quita del mapa → sin errores _removePath)
@@ -1551,7 +1579,11 @@ class Component extends DCLogic {
     else this._anaCircle.setLatLng([lat, lng]);
     this.map.getContainer().style.cursor = '';
     const hadRun = this.state.analysis.ranKeys.length > 0;
-    this.setState({ anaOpen:true, analysis: { ...this.state.analysis, placing:false, lat, lng, estado, stale:true, latIn:lat.toFixed(5), lngIn:lng.toFixed(5) } });
+    this.setState({ anaOpen:true, menuOpen:null, selected:null, collapsed:{ ...this.state.collapsed, detalle:true }, analysis: { ...this.state.analysis, placing:false, lat, lng, estado, stale:true, latIn:lat.toFixed(5), lngIn:lng.toFixed(5) } }, () => {
+      this._renderZonalDatasets();
+      this._recompute();
+      try { this.map.fitBounds(this._anaCircle.getBounds().pad(0.3), { animate:true }); } catch(e){}
+    });
     this._toast('Zona de análisis en '+estado+(hadRun?' · actualiza el análisis':' · elige capas y radio'));
   }
   anaTogglePlacing = () => {
@@ -1616,7 +1648,10 @@ class Component extends DCLogic {
     // El estado se actualiza SIEMPRE primero: un fallo de dibujo de Leaflet no debe impedir
     // el cambio de radio (síntoma: tras ejecutar un análisis, setRadius lanzaba una excepción
     // interna ('reading x') y el clic en la pastilla de radio se perdía por completo).
-    this.setState({ analysis: { ...this.state.analysis, radiusKm:km, stale:true } });
+    this.setState({ analysis: { ...this.state.analysis, radiusKm:km, stale:true } }, () => {
+      this._renderZonalDatasets();
+      this._recompute();
+    });
     const A = this.state.analysis;
     if (A.lat == null) return;
     // El círculo se recrea desde cero: garantiza la re-proyección y el redibujo aunque el
@@ -1628,6 +1663,7 @@ class Component extends DCLogic {
       if (!this._drawR) { try { this._drawR = L.svg({ pane:'draw', padding:0.5 }); this._drawR.addTo(this.map); } catch(e){} }
       this._anaCircle = L.circle([A.lat, A.lng], { renderer:this._drawR, radius:km*1000, color:'#9B2247', weight:1.6, dashArray:'7 6', fillColor:'#9B2247', fillOpacity:.05, interactive:false }).addTo(this.map);
       this._guardPath(this._anaCircle);
+      this.map.fitBounds(this._anaCircle.getBounds().pad(0.3), { animate:true });
     } catch(e) {}
   };
   anaToggleSel = (key) => {
@@ -1663,7 +1699,10 @@ class Component extends DCLogic {
     this._anaSubSet = null; this._anaLineSet = null;
     this.map.getContainer().style.cursor = '';
     this._invalidateSearch();
-    this.setState({ layers, analysis: { placing:false, lat:null, lng:null, estado:'', radiusKm:this.state.analysis.radiusKm, sel:{}, ranKeys:[], stale:false, running:false, latIn:'', lngIn:'' } }, () => this._recompute());
+    this.setState({ layers, selected:null, collapsed:{ ...this.state.collapsed, detalle:true }, analysis: { placing:false, lat:null, lng:null, estado:'', radiusKm:this.state.analysis.radiusKm, sel:{}, ranKeys:[], stale:false, running:false, latIn:'', lngIn:'' } }, () => {
+      this._renderZonalDatasets();
+      this._recompute();
+    });
   };
   // Filtra un GeoJSON a los features con algún vértice dentro del radio, o que CONTIENEN el
   // marcador (polígonos grandes, p.ej. una ANP cuyo centro queda lejos pero cubre la zona).
@@ -1689,7 +1728,8 @@ class Component extends DCLogic {
     const A = this.state.analysis;
     if (!A.lat) { this._toast('Primero ubica la zona de análisis en el mapa'); return; }
     const selKeys = this.LAYERS.filter(c => c.analysis && A.sel[c.key]).map(c => c.key);
-    if (!selKeys.length) { this._toast('Selecciona al menos una capa para analizar'); return; }
+    const activeDatasets=this.state.datasets.filter(d=>d.active);
+    if (!selKeys.length && !activeDatasets.length) { this._toast('Selecciona al menos una capa o un dataset para analizar'); return; }
     this._rawGeo = this._rawGeo || {};
     this.setState({ analysis: { ...A, running:true }, blocking:{ label:'Analizando zona · '+A.radiusKm+' km…' } });
     // Descarga (con caché) y filtra capa por capa, en secuencia — el preloader informa el avance
@@ -1758,7 +1798,7 @@ class Component extends DCLogic {
       dsParts.forEach(p => sumRows.push(['Dataset · '+p.name, this._nf(p.inR)+' de '+this._nf(p.total)]));
       sumRows.push(['Radio de análisis', A.radiusKm+' km']);
       sumRows.push(['Coordenadas', A.lat.toFixed(4)+', '+A.lng.toFixed(4)]);
-      const totalEl = okKeys.reduce((s,k)=>s+(layers[k].count||0),0);
+      const totalEl = okKeys.reduce((s,k)=>s+(layers[k].count||0),0) + dsParts.reduce((s,p)=>s+p.inR,0);
       // Métricas rápidas: las capas con MÁS elementos primero (evita mostrar puros ceros
       // cuando las primeras capas seleccionadas no tienen presencia en el radio)
       const pool = [...okKeys].map(k=>{ const cfg=this.LAYERS.find(c=>c.key===k)||{}; return { label:cfg.label||k, count:layers[k].count||0, color:cfg.color||'#9B2247' }; })
@@ -1766,9 +1806,9 @@ class Component extends DCLogic {
       const sumMetrics = pool.sort((a,b)=>b.count-a.count).slice(0,6).map(p=>({ label:p.label, value:p.count.toLocaleString('es-MX'), unit:'', accent:p.color }));
       const anaSelected = { kicker:'Análisis de zona · '+A.radiusKm+' km', color:'#9B2247', name:(A.estado||'Zona')+' — '+totalEl.toLocaleString('es-MX')+' elementos', rows:sumRows, metrics:sumMetrics, isAnaSummary:true };
       this._anaSummary = anaSelected; // se conserva para poder VOLVER al resumen tras ver otro elemento
-      this.setState({ layers, blocking:null, selected:anaSelected, collapsed:{ ...this.state.collapsed, detalle:false }, analysis: { ...this.state.analysis, running:false, stale:false, ranKeys:okKeys } }, () => this._recompute());
+      this.setState({ layers, blocking:null, anaOpen:false, menuOpen:null, selected:anaSelected, collapsed:{ ...this.state.collapsed, detalle:false }, analysis: { ...this.state.analysis, running:false, stale:false, ranKeys:okKeys } }, () => this._recompute());
       try { this.map.fitBounds(this._anaCircle.getBounds().pad(0.25), { animate:true }); } catch(e){}
-      const total = okKeys.reduce((s,k) => s+(layers[k].count||0), 0);
+      const total = okKeys.reduce((s,k) => s+(layers[k].count||0), 0) + dsParts.reduce((s,p)=>s+p.inR,0);
       this._toast('Análisis listo · '+total.toLocaleString('es-MX')+' elementos en '+A.radiusKm+' km'+(failedKeys.length?' · '+failedKeys.length+' capa(s) sin fuente disponible':''));
     }).catch(e => {
       this.setState({ blocking:null, analysis: { ...this.state.analysis, running:false } });
@@ -2048,16 +2088,24 @@ class Component extends DCLogic {
   }
 
   // ════════════════════ datasets externos ════════════════════
-  onOpenConnect = () => this.setState({ connectOpen:true });
-  onCloseConnect = () => this.setState({ connectOpen:false, fields:null, connectUrl:'' });
+  onOpenConnect = () => { this._returnToAnalysis = true; this.setState({ connectOpen:true, anaOpen:false, menuOpen:null }); };
+  onAnaChooseDataset = () => {
+    this._returnToAnalysis = true;
+    this.setState({ connectOpen:true, anaOpen:false, menuOpen:null, collapsed:{ ...this.state.collapsed, detalle:true } });
+  };
+  onCloseConnect = () => {
+    const back = !!this._returnToAnalysis;
+    this._returnToAnalysis = false; this._catTransform = null; this._catAnalysisOnly = false;
+    this.setState({ connectOpen:false, fields:null, connectUrl:'', anaOpen:back, menuOpen:null });
+  };
   stopProp = (e) => e.stopPropagation();
-  onConnectUrlInput = (e) => this.setState({ connectUrl:e.target.value });
+  onConnectUrlInput = (e) => { this._catTransform = null; this._catAnalysisOnly = false; this.setState({ connectUrl:e.target.value }); };
   setConnectType = (t) => this.setState({ connectType:t });
   // ── Catálogo DGMESNIE de datasets (datasets-catalog.json + altas/bajas en localStorage) ──
   _catMods(){ try { return JSON.parse(localStorage.getItem('dgCatalogMods')||'{"added":[],"removed":[]}'); } catch(e){ return { added:[], removed:[] }; } }
   _saveCatMods(m){ try { localStorage.setItem('dgCatalogMods', JSON.stringify(m)); } catch(e){} }
   _loadCatalog(){
-    fetch('datasets-catalog.json').then(r=>r.json()).then(cat => {
+    fetch('datasets-catalog.json', { cache:'no-store' }).then(r=>r.json()).then(cat => {
       const m = this._catMods();
       const merged = cat.filter(c=>!m.removed.includes(c.id)).concat(m.added.filter(a=>!m.removed.includes(a.id)));
       this.setState({ catalog: merged });
@@ -2065,6 +2113,8 @@ class Component extends DCLogic {
   }
   catConnect = (it) => {
     this._presetKey = null;
+    this._catTransform = it.transform || null;
+    this._catAnalysisOnly = !!it.analysisOnly;
     this._catNameHint = it.name; // el dataset toma el nombre del catálogo (no «pub» de la URL)
     this.setState({ connectType:'sheets', connectUrl:it.url, fields:null }, () => this.onLoadFields());
   };
@@ -2084,6 +2134,8 @@ class Component extends DCLogic {
     this._toast('Fuente agregada al catálogo');
   };
   loadPreset = (key) => {
+    this._catTransform = null;
+    this._catAnalysisOnly = false;
     const s = this.SAMPLE[key];
     this.setState({ connectUrl:s.url, connectType:s.type, _presetKey:key, fields:null });
   };
@@ -2129,7 +2181,63 @@ class Component extends DCLogic {
     const data=rows.slice(hi+1).filter(r=>r.some(c=>String(c).trim()!=='')).map(r=>{ const o={}; header.forEach((h,j)=>{ let v=String(r[keep[j]]!=null?r[keep[j]]:'').trim(); const n=parseFloat(v); o[h]= (v!=='' && !isNaN(n) && /^-?[\d.,]+$/.test(v))? n : v; }); return o; });
     return { fields:header, rows:data };
   }
-  _fieldsFromRows(name, type, url, fields, rows){
+  _rowField(row, field){
+    const wanted=this._norm(field);
+    const key=Object.keys(row||{}).find(k=>this._norm(k)===wanted);
+    return key ? row[key] : '';
+  }
+  _folioKey(value){ return this._norm(value).replace(/^pre/, ''); }
+  _transformDataset(rows, fields, transform){
+    if (!transform || transform.type!=='latest-decision') return Promise.resolve({ rows, fields, meta:null });
+    const traceUrl=this._sheetCsvUrl(transform.traceUrl||'');
+    if (!traceUrl) return Promise.reject(new Error('falta URL de Minutas'));
+    return fetch(traceUrl, { cache:'no-store' }).then(r=>{ if(!r.ok) throw new Error('Minutas HTTP '+r.status); return r.text(); }).then(txt=>{
+      const trace=this._parseCSV(txt);
+      if (!trace.fields.length) throw new Error('Minutas sin columnas');
+      const latest={};
+      trace.rows.forEach((row,order)=>{
+        const folio=this._folioKey(this._rowField(row, transform.traceFolioField));
+        if (!folio) return;
+        const rawTs=this._rowField(row, transform.timestampField);
+        const parsed=Date.parse(rawTs);
+        const ts=isFinite(parsed) ? parsed : order;
+        const prev=latest[folio];
+        if (!prev || ts>prev.ts || (ts===prev.ts && order>=prev.order)) latest[folio]={ row, ts, order };
+      });
+      const keep=this._norm(transform.keepDecision);
+      const copy=transform.copyFields||{};
+      const outFields=fields.slice();
+      Object.keys(copy).forEach(name=>{ if(!outFields.includes(name)) outFields.push(name); });
+      const outRows=[];
+      rows.forEach(row=>{
+        const folio=this._folioKey(this._rowField(row, transform.baseFolioField));
+        const hit=folio && latest[folio];
+        if (!hit || this._norm(this._rowField(hit.row, transform.decisionField))!==keep) return;
+        const enriched={ ...row };
+        Object.entries(copy).forEach(([name,source])=>{ enriched[name]=this._rowField(hit.row, source); });
+        outRows.push(enriched);
+      });
+      return { rows:outRows, fields:outFields, meta:{ base:rows.length, trace:trace.rows.length, evaluated:Object.keys(latest).length, kept:outRows.length } };
+    });
+  }
+  _datasetGeo(fields, rows){
+    const findF = (re) => fields.find(f => re.test(f));
+    const latF = findF(/^(lat|latitud)/i), lngF = findF(/^(lon|lng|longitud)/i);
+    const subF = findF(/^id_subestacion$/i), entF = findF(/cve_ent|nom_ent|^entidad|^estado$/i), gerF = findF(/gerencia/i), munF = findF(/cve_mun|municipio/i);
+    const validLL = (r) => { const la=+r[latF], lo=+r[lngF]; return isFinite(la)&&isFinite(lo)&&la!==0&&lo!==0&&la>=14&&la<=33.5&&lo>=-119&&lo<=-86; };
+    if (latF && lngF) {
+      const ok = rows.filter(validLL).length;
+      return { level:'coords', latF, lngF, entF, placeable:ok, total:rows.length,
+        note: ok+' de '+rows.length+' filas con coordenadas dibujables. Las filas con lat/lng en 0 o vacías NO se dibujan: aparecerán sólo en el detalle y reportes'+(entF?' (por entidad).':'.') };
+    }
+    if (subF) return { level:'sub', entF, placeable:rows.length, total:rows.length, note:'Se dibuja sobre las subestaciones existentes (campo id_subestacion).' };
+    if (entF || gerF || munF) {
+      const lvl = entF?'entidad federativa':(munF?'municipio':'gerencia de control');
+      return { level:'ent', entF, gerF, munF, placeable:rows.length, total:rows.length, note:'Sin coordenadas propias: se representa a nivel '+lvl+' (centroide) y en el detalle de ese territorio.' };
+    }
+    return { level:'none', placeable:0, total:rows.length, note:'Sin campo geográfico (coordenadas, entidad, municipio o gerencia): NO se vinculará al mapa; sus datos aparecerán en el detalle del reporte.' };
+  }
+  _fieldsFromRows(name, type, url, fields, rows, transform=null, analysisOnly=false){
     // Campo llave: sólo se sugiere si existe uno de los campos de cruce conocidos; si no,
     // queda vacío («sin campo llave») — el dataset se ubica por coordenadas/territorio y punto.
     const suggestedKey = fields.find(f => /^id_subestacion$|^clave_permiso$|^nombre_proyecto$|^cve_ent$|^gerencia$|^zona_carga$/i.test(f)) || '';
@@ -2143,27 +2251,15 @@ class Component extends DCLogic {
     // coords → puntos propios en el mapa (lat/lng válidas, distintas de 0 y dentro de México)
     // sub/ent/ger/mun → se representa vía la geometría existente (subestación, entidad…)
     // none → NO se vincula al mapa; sólo alimenta detalle y reportes
-    const findF = (re) => fields.find(f => re.test(f));
-    const latF = findF(/^(lat|latitud)/i), lngF = findF(/^(lon|lng|longitud)/i);
-    const subF = findF(/^id_subestacion$/i), entF = findF(/cve_ent|nom_ent|^entidad|^estado$/i), gerF = findF(/gerencia/i), munF = findF(/cve_mun|municipio/i);
-    const validLL = (r) => { const la=+r[latF], lo=+r[lngF]; return isFinite(la)&&isFinite(lo)&&la!==0&&lo!==0&&la>=14&&la<=33.5&&lo>=-119&&lo<=-86; };
-    let geo;
-    if (latF && lngF) {
-      const ok = rows.filter(validLL).length;
-      geo = { level:'coords', latF, lngF, entF, placeable:ok, total:rows.length,
-        note: ok+' de '+rows.length+' filas con coordenadas dibujables. Las filas con lat/lng en 0 o vacías NO se dibujan: aparecerán sólo en el detalle y reportes'+(entF?' (por entidad).':'.') };
-    } else if (subF) {
-      geo = { level:'sub', entF, placeable:rows.length, total:rows.length, note:'Se dibuja sobre las subestaciones existentes (campo id_subestacion).' };
-    } else if (entF || gerF || munF) {
-      const lvl = entF?'entidad federativa':(munF?'municipio':'gerencia de control');
-      geo = { level:'ent', entF, gerF, munF, placeable:rows.length, total:rows.length, note:'Sin coordenadas propias: se representa a nivel '+lvl+' (centroide) y en el detalle de ese territorio.' };
-    } else {
-      geo = { level:'none', placeable:0, total:rows.length, note:'Sin campo geográfico (coordenadas, entidad, municipio o gerencia): NO se vinculará al mapa; sus datos aparecerán en el detalle del reporte.' };
-    }
-    this.setState({ loading:false, fields:{ name, type, url, fields, rows, geo }, keyField:suggestedKey, layerTarget:target });
+    const geo=this._datasetGeo(fields, rows);
+    this.setState({ loading:false, fields:{ name, type, url, fields, rows, geo, transform, analysisOnly }, keyField:suggestedKey, layerTarget:target });
   }
   onLoadFields = () => {
     const url = (this.state.connectUrl||'').trim();
+    const transform = this._catTransform;
+    const analysisOnly = !!this._catAnalysisOnly;
+    this._catTransform = null;
+    this._catAnalysisOnly = false;
     // Presets → muestra empaquetada (MOCK)
     if (this._presetKey) {
       const s = this.SAMPLE[this._presetKey];
@@ -2179,13 +2275,18 @@ class Component extends DCLogic {
       let name = this._catNameHint || decodeURIComponent(url.split('/').pop().split('?')[0]) || 'Dataset externo';
       if (/^(pub|pubhtml|gviz|tq)$/i.test(name)) name = 'Dataset externo'; // segmento genérico de URL publicada
       this._catNameHint = null;
-      fetch(fetchUrl).then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(txt => {
+      fetch(fetchUrl, { cache:'no-store' }).then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(txt => {
         let fields, rows;
         if (isJson) { let j=JSON.parse(txt); const arr=Array.isArray(j)?j:(j.rows||j.data||j.features||[]); const flat=arr.map(x=>x.properties||x); fields=[...new Set(flat.flatMap(o=>Object.keys(o)))]; rows=flat; }
         else { const p=this._parseCSV(txt); fields=p.fields; rows=p.rows; }
         if(!fields.length) throw new Error('sin columnas');
-        this._fieldsFromRows(name, isJson?'json':'csv', url, fields, rows);
-        this._toast('Dataset leído en línea · '+rows.length+' filas, '+fields.length+' columnas');
+        return this._transformDataset(rows, fields, transform).then(out=>{
+          this._fieldsFromRows(name, isJson?'json':'csv', url, out.fields, out.rows, transform, analysisOnly);
+          const msg=out.meta
+            ? 'Dataset actualizado · '+out.meta.kept+' continúan de '+out.meta.evaluated+' folios evaluados en Minutas'
+            : 'Dataset leído en línea · '+out.rows.length+' filas, '+out.fields.length+' columnas';
+          this._toast(msg);
+        });
       }).catch(e => {
         // Falla de lectura → se informa CLARAMENTE y NO se sustituye con datos de muestra
         // (antes caía en silencio a una muestra de 5 filas y parecía que la fuente cargó).
@@ -2209,16 +2310,20 @@ class Component extends DCLogic {
     const f = this.state.fields; if (!f) return;
     const target = this.state.layerTarget;
     const key = this.state.keyField;
+    const backToAnalysis = !!this._returnToAnalysis;
+    this._returnToAnalysis = false;
     const ds = {
-      id: 'ds_'+Date.now(), name:f.name, type:f.type, url:f.url, fields:f.fields, rows:f.rows, geo:f.geo||null,
-      keyField:key, target, active:true,
+      id: 'ds_'+Date.now(), name:f.name, type:f.type, url:f.url, fields:f.fields, rows:f.rows, geo:f.geo||null, transform:f.transform||null,
+      keyField:key, target, active:true, analysisOnly:!!f.analysisOnly,
       color: target==='proyectos' ? '#C0552E' : target==='permisos' ? '#1E9CB8' : '#9B2247',
     };
     const datasets = [...this.state.datasets, ds];
     this._invalidateSearch();
-    this.setState({ datasets, connectOpen:false, fields:null, connectUrl:'', _presetKey:null }, () => {
+    this.setState({ datasets, connectOpen:false, fields:null, connectUrl:'', _presetKey:null, anaOpen:backToAnalysis, menuOpen:null, collapsed:backToAnalysis?{ ...this.state.collapsed, detalle:true }:this.state.collapsed }, () => {
       this._renderDataset(ds);
-      this._toast('Dataset vinculado: '+ds.name+(key ? ' · campo llave «'+key+'»' : ' · por ubicación (sin campo llave)')+' → '+this.state.layers[target].label);
+      this._toast(ds.analysisOnly && this.state.analysis.lat==null
+        ? 'Dataset listo: '+ds.name+' · ahora ubica la zona para mostrar sólo los proyectos cercanos'
+        : 'Dataset vinculado: '+ds.name+(key ? ' · campo llave «'+key+'»' : ' · por ubicación (sin campo llave)')+' → '+this.state.layers[target].label);
     });
   };
 
@@ -2278,28 +2383,44 @@ class Component extends DCLogic {
     if (t) return this._centralTech({ 'Tecnología': t });
     return null;
   }
+  // Los datasets marcados como analysisOnly no se derraman sobre el mapa nacional: se
+  // conservan cargados, pero sólo se materializan los registros dentro de la zona elegida.
+  _datasetRowsForMap(ds, analysis=this.state.analysis) {
+    if (!ds || !ds.active) return [];
+    if (!ds.analysisOnly) return ds.rows || [];
+    if (!analysis || analysis.lat==null || analysis.lng==null) return [];
+    return (ds.rows||[]).filter(row => {
+      const ll=this._placeRow(row, ds);
+      return ll && this._haversine(analysis.lat, analysis.lng, ll[0], ll[1]) <= analysis.radiusKm;
+    });
+  }
   _renderDataset(ds) {
     const L = window.L;
-    const target = ds.target;
+    const target = ds && ds.target;
     if (!['permisos','proyectos'].includes(target)) { this._recompute(); return; }
     const g = this.groups[target]; g.clearLayers();
+    const activeSets=this.state.datasets.filter(d => d.active && d.target===target);
     let n=0;
-    ds.rows.forEach(row => {
-      const ll = this._placeRow(row, ds); if (!ll) return;
+    activeSets.forEach(source => this._datasetRowsForMap(source).forEach(row => {
+      const ll = this._placeRow(row, source); if (!ll) return;
       const tec = this._dsRowTech(row);
       const col = this._tecColor(tec);
       const isProj = target==='proyectos';
       const m = L.marker(ll, { icon: this._dsIcon(col, isProj, tec) });
       m.bindPopup('<b style="font-family:Newsreader,serif">'+this._dsRowName(row)+'</b><br><span style="color:#6F6B66;font-size:11px">'+this._tecLabel(tec)+' · '+(row.capacidad_mw||'—')+' MW · '+(row.estatus||'')+'</span>');
-      m.on('click', () => this._selectDatasetFeature(row, ds, ll));
+      m.on('click', () => { this.setState({ anaOpen:false, menuOpen:null }); this._selectDatasetFeature(row, source, ll); });
       g.addLayer(m); n++;
-    });
-    // activa la capa destino
+    }));
+    const hasActive=activeSets.length>0;
     const layers = { ...this.state.layers };
-    layers[target] = { ...layers[target], on:true, count:n };
-    g.addTo(this.map);
+    layers[target] = { ...layers[target], on:hasActive, count:n };
+    if (hasActive) g.addTo(this.map); else { try { this.map.removeLayer(g); } catch(e){} }
     this.setState({ layers }, () => this._recompute());
   }
+  _renderZonalDatasets = () => {
+    const targets=[...new Set(this.state.datasets.filter(d=>d.analysisOnly).map(d=>d.target))];
+    targets.forEach(target => this._renderDataset({ target }));
+  };
   _techGlyph(t){
     // glifo de línea blanco por tecnología (estilo Lucide del sistema de diseño)
     const g = {
@@ -2346,12 +2467,7 @@ class Component extends DCLogic {
     const datasets = this.state.datasets.map(d => d.id===id ? { ...d, active:!d.active } : d);
     const ds = datasets.find(d => d.id===id);
     if (['permisos','proyectos'].includes(ds.target)) {
-      // La capa del panel "Capas disponibles" queda encendida mientras CUALQUIER dataset
-      // vinculado a ella siga activo — así los dos paneles nunca se contradicen.
-      const anyActive = datasets.some(d => d.target===ds.target && d.active);
-      if (anyActive) this.groups[ds.target].addTo(this.map); else this.map.removeLayer(this.groups[ds.target]);
-      const layers = { ...this.state.layers }; layers[ds.target] = { ...layers[ds.target], on:anyActive };
-      this.setState({ datasets, layers }, () => this._recompute());
+      this.setState({ datasets }, () => this._renderDataset(ds));
     } else this.setState({ datasets }, () => this._recompute());
   };
   removeDataset = (id) => {
@@ -2359,14 +2475,8 @@ class Component extends DCLogic {
     const ds = this.state.datasets.find(d => d.id===id);
     const remaining = this.state.datasets.filter(d => d.id!==id);
     if (ds && ['permisos','proyectos'].includes(ds.target)) {
-      const stillBound = remaining.some(d => d.target===ds.target);
-      if (!stillBound) {
-        this.groups[ds.target].clearLayers();
-        this.map.removeLayer(this.groups[ds.target]);
-        const layers = { ...this.state.layers }; layers[ds.target] = { ...layers[ds.target], on:false, count:0 };
-        this.setState({ datasets:remaining, layers }, () => this._recompute());
-        return;
-      }
+      this.setState({ datasets:remaining }, () => this._renderDataset({ target:ds.target }));
+      return;
     }
     this.setState({ datasets: remaining }, () => this._recompute());
   };
@@ -2451,10 +2561,10 @@ class Component extends DCLogic {
     const km = this._visibleLinesKm(b);
     const dsPerm = this.state.datasets.filter(d => d.active && d.target==='permisos');
     const dsProj = this.state.datasets.filter(d => d.active && d.target==='proyectos');
-    const permisos = dsPerm.reduce((a,d)=>a+d.rows.length,0);
-    const proyectos = dsProj.reduce((a,d)=>a+d.rows.length,0);
-    let capacidad = dsProj.reduce((a,d)=>a+d.rows.reduce((x,r)=>x+(+r.capacidad_mw||0),0),0)
-                  + dsPerm.reduce((a,d)=>a+d.rows.reduce((x,r)=>x+(+r.capacidad_mw||0),0),0);
+    const permisos = dsPerm.reduce((a,d)=>a+this._datasetRowsForMap(d).length,0);
+    const proyectos = dsProj.reduce((a,d)=>a+this._datasetRowsForMap(d).length,0);
+    let capacidad = dsProj.reduce((a,d)=>a+this._datasetRowsForMap(d).reduce((x,r)=>x+(+r.capacidad_mw||0),0),0)
+                  + dsPerm.reduce((a,d)=>a+this._datasetRowsForMap(d).reduce((x,r)=>x+(+r.capacidad_mw||0),0),0);
     let distancia = null;
     const sel = this.state.selected;
     if (sel && sel.lat!=null) distancia = this._nearestSub(sel);
@@ -2466,7 +2576,7 @@ class Component extends DCLogic {
     const subs = this.subFeatures.filter(s => inside(s.lng, s.lat));
     let km=0; this.lineFeatures.forEach(pl => { const mid=pl.getBounds().getCenter(); if (inside(mid.lng, mid.lat)) km += pl._rec.km||0; });
     let capacidad=0, permisos=0, proyectos=0;
-    this.state.datasets.filter(d=>d.active).forEach(d => d.rows.forEach(r => {
+    this.state.datasets.filter(d=>d.active).forEach(d => this._datasetRowsForMap(d).forEach(r => {
       const ll = this._placeRow(r, d); if (!ll) return;
       if (inside(ll[1], ll[0])) { if (d.target==='proyectos') proyectos++; else if (d.target==='permisos') permisos++; capacidad += (+r.capacidad_mw||0); }
     }));
@@ -2512,7 +2622,7 @@ class Component extends DCLogic {
     });
     // Los datasets de permisos/proyectos sólo aparecen en el buscador si además su capa
     // en "Capas disponibles" está encendida — evita sugerir elementos que no se ven en el mapa.
-    this.state.datasets.filter(d => d.active && (!['permisos','proyectos'].includes(d.target) || L[d.target].on)).forEach(d => d.rows.forEach(r => { const label=this._dsRowName(r); const _tec=this._dsRowTech(r); out.push({ label, kind:(d.target==='proyectos'?'Proyecto':'Permiso')+' · '+this._tecLabel(_tec), color:this._tecColor(_tec), n:this._norm(label+' '+(r.municipio||'')+' '+(r.clave_permiso||'')), ll:this._placeRow(r,d), go:()=>{ const ll=this._placeRow(r,d); if(ll) this.map.setView(ll,8,{animate:true}); this._selectDatasetFeature(r,d,ll); if(ll) this._setHighlight(ll[0],ll[1],this._tecColor(r.tecnologia)); } }); }));
+    this.state.datasets.filter(d => d.active && (!['permisos','proyectos'].includes(d.target) || L[d.target].on)).forEach(d => this._datasetRowsForMap(d).forEach(r => { const label=this._dsRowName(r); const _tec=this._dsRowTech(r); out.push({ label, kind:(d.target==='proyectos'?'Proyecto':'Permiso')+' · '+this._tecLabel(_tec), color:this._tecColor(_tec), n:this._norm(label+' '+(r.municipio||'')+' '+(r.clave_permiso||'')), ll:this._placeRow(r,d), go:()=>{ const ll=this._placeRow(r,d); if(ll) this.map.setView(ll,8,{animate:true}); this._selectDatasetFeature(r,d,ll); if(ll) this._setHighlight(ll[0],ll[1],this._tecColor(r.tecnologia)); } }); }));
     this._searchCache=out; return out;
   }
   _suggestions(){ const q=this._norm(this.state.search); if(q.length<2) return []; return this._searchIndex().filter(e=>e.n.includes(q)).slice(0,8); }
@@ -2560,7 +2670,33 @@ class Component extends DCLogic {
     if (tec) this._toast('Filtro de tecnología: '+this._tecLabel(tec));
   }
 
+  _reloadDataset(ds){
+    const url=(ds.url||'').trim();
+    if (!/^https?:\/\//i.test(url)) return Promise.resolve({ dataset:ds, meta:null });
+    const isJson = ds.type==='json' || /\.json($|\?)/i.test(url);
+    const fetchUrl = /docs\.google\.com/.test(url) ? this._sheetCsvUrl(url) : url;
+    return fetch(fetchUrl, { cache:'no-store' }).then(r=>{ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); }).then(txt=>{
+      let fields, rows;
+      if (isJson) { let j=JSON.parse(txt); const arr=Array.isArray(j)?j:(j.rows||j.data||j.features||[]); const flat=arr.map(x=>x.properties||x); fields=[...new Set(flat.flatMap(o=>Object.keys(o)))]; rows=flat; }
+      else { const p=this._parseCSV(txt); fields=p.fields; rows=p.rows; }
+      if(!fields.length) throw new Error('sin columnas');
+      return this._transformDataset(rows, fields, ds.transform).then(out=>({
+        dataset:{ ...ds, fields:out.fields, rows:out.rows, geo:this._datasetGeo(out.fields, out.rows) },
+        meta:out.meta
+      }));
+    });
+  }
+
   // ════════════════════ basemap / header ════════════════════
+  toggleAnalysisPanel = () => {
+    const opening=!this.state.anaOpen;
+    this.setState({
+      anaOpen:opening, menuOpen:null, mobilePanel:null, exportOpen:false,
+      collapsed:opening ? { ...this.state.collapsed, detalle:true } : this.state.collapsed
+    });
+  };
+  toggleLayersMenu = () => this.setState({ menuOpen:this.state.menuOpen==='capas'?null:'capas', anaOpen:false, exportOpen:false, mobilePanel:null });
+  toggleDatasetsMenu = () => this.setState({ menuOpen:this.state.menuOpen==='datasets'?null:'datasets', anaOpen:false, exportOpen:false, mobilePanel:null });
   setBasemap = (key) => {
     if (this.state.basemap===key) return;
     this.map.removeLayer(this.bases[this.state.basemap]);
@@ -2569,10 +2705,68 @@ class Component extends DCLogic {
     Object.values(this.groups).forEach(g => g.bringToFront && g.bringToFront());
     this.setState({ basemap:key });
   };
-  onReset = () => { this.map.setView([23.6,-102],5,{animate:true}); this.drawn.clearLayers(); this._clearHighlight(); this._revertAuto('estados'); this._revertAuto('gerencias'); this.setState({ selected:null, filtroEnt:'', filtroTec:'', filtroGer:'', search:'', scope:'Visible' }, ()=>{ this._applyFilters(); this._recompute(); }); this._toast('Vista reiniciada'); };
-  onRefresh = () => { this._toast('Sincronizando con fuentes (DGMESNIE · CRE · CFE)…'); this.setState({ loading:true, loadingMsg:'Actualizando datos…' }); setTimeout(()=>{ this.setState({ loading:false }); this._toast('Datos actualizados · '+new Date().toLocaleTimeString('es-MX')); }, 900); };
+  // Restablece una sesión completa, no sólo el zoom: quita datasets, zona, resultados,
+  // filtros, paneles y herramientas para volver al mismo mapa limpio del arranque.
+  onReset = () => {
+    this._anaSummary=null; this._report=null; this._returnToAnalysis=false;
+    if (this._anaMarker) { try { this.map.removeLayer(this._anaMarker); } catch(e){} this._anaMarker=null; }
+    if (this._anaCircle) { try { this.map.removeLayer(this._anaCircle); } catch(e){} this._anaCircle=null; }
+    if (this._mTip) { try { this.map.removeLayer(this._mTip); } catch(e){} this._mTip=null; }
+    this._clearHighlight(); this._stopDraw();
+    try { this.drawn.clearLayers(); this.map.closePopup(); } catch(e){}
+    try { this._muniPaneShow(false); } catch(e){}
+    this._anaSubSet=null; this._anaLineSet=null; this._genericFeats={}; this._genericCount={}; this._autoLayer={};
+    Object.entries(this.groups||{}).forEach(([key,g]) => {
+      if (key!=='gerencias') { try { if (this.map.hasLayer(g)) this.map.removeLayer(g); } catch(e){} }
+      if (['permisos','proyectos','zonas'].includes(key) || (this.LAYERS.find(c=>c.key===key)||{}).analysis) { try { g.clearLayers(); } catch(e){} }
+    });
+    // Las listas maestras permiten recuperar íntegramente red eléctrica tras un análisis filtrado.
+    if (this.groups.subestaciones) (this._subMarkers||[]).forEach(m=>this.groups.subestaciones.addLayer(m));
+    if (this.groups.lineas) (this.lineFeatures||[]).forEach(pl=>this.groups.lineas.addLayer(pl));
+    this.LAYERS.filter(c=>c.analysis && !['subestaciones','lineas'].includes(c.key)).forEach(c=>{ this._built[c.key]=false; });
+    try { if (!this.map.hasLayer(this.groups.gerencias)) this.groups.gerencias.addTo(this.map); } catch(e){}
+    if (this.state.basemap!=='color') { try { this.map.removeLayer(this.bases[this.state.basemap]); } catch(e){} try { this.bases.color.addTo(this.map); } catch(e){} }
+    const layers=this._initLayers();
+    layers.gerencias.count=this.groups.gerencias&&this.groups.gerencias.getLayers?this.groups.gerencias.getLayers().length:0;
+    layers.estados.count=this.geo&&this.geo.estados?(this.geo.estados.features||[]).length:0;
+    layers.municipios.count=this.muniFeatures?this.muniFeatures.length:0;
+    layers.subestaciones.count=(this.subFeatures||[]).length;
+    layers.lineas.count=(this.lineFeatures||[]).length;
+    this.map.getContainer().style.cursor='';
+    this.map.setView([23.6,-102],5,{animate:false});
+    this._invalidateSearch();
+    this.setState({
+      basemap:'color', legendOn:true, layers, datasets:[], selected:null,
+      search:'', filtroEnt:'', filtroTec:'', filtroGer:'', scope:'Visible',
+      measure:false, drawing:false, connectOpen:false, fields:null, connectUrl:'',
+      exportOpen:false, anaOpen:false, mobilePanel:null, menuOpen:null, reportOpen:false,
+      blocking:null, layerBar:null, collapsed:{ capas:false, datasets:false, detalle:true, metricas:false },
+      analysis:{ placing:false, lat:null, lng:null, estado:'', radiusKm:20, sel:{}, ranKeys:[], stale:false, running:false, latIn:'', lngIn:'' }
+    }, () => { this._recompute(); this._toast('Nuevo análisis listo · mapa limpio'); });
+  };
+  onRefresh = () => {
+    const online=this.state.datasets.filter(d=>/^https?:\/\//i.test(d.url||''));
+    if (!online.length) { this._toast('No hay datasets en línea vinculados para actualizar'); return; }
+    this._toast('Sincronizando datasets y Minutas…');
+    this.setState({ loading:true, loadingMsg:'Actualizando datos desde Google Sheets…' });
+    Promise.all(online.map(d=>this._reloadDataset(d))).then(updated=>{
+      const byId={}; updated.forEach(x=>{ byId[x.dataset.id]=x.dataset; });
+      const datasets=this.state.datasets.map(d=>byId[d.id]||d);
+      this._invalidateSearch();
+      this.setState({ datasets, loading:false }, ()=>{
+        [...new Set(updated.filter(x=>x.dataset.active).map(x=>x.dataset.target))].forEach(target=>this._renderDataset({ target }));
+        const traced=updated.find(x=>x.meta);
+        this._toast(traced
+          ? 'Datos actualizados · '+traced.meta.kept+' continúan de '+traced.meta.evaluated+' folios evaluados en Minutas'
+          : 'Datos actualizados · '+online.length+' dataset(s)');
+      });
+    }).catch(e=>{
+      this.setState({ loading:false });
+      this._toast('No se pudieron actualizar los datasets: '+String(e.message||e));
+    });
+  };
   // ════════════════════ exportación (PNG · PDF carta · Excel) ════════════════════
-  onToggleExport = () => this.setState({ exportOpen: !this.state.exportOpen });
+  onToggleExport = () => this.setState({ exportOpen: !this.state.exportOpen, anaOpen:false, menuOpen:null, mobilePanel:null });
   closeExport = () => this.setState({ exportOpen:false });
   _download(url, name){ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); }
   _stamp(){ return new Date().toLocaleString('es-MX'); }
@@ -3294,10 +3488,10 @@ class Component extends DCLogic {
         t[3].badge = S.selected ? '1' : '';
         // Análisis y Leyenda no abren hojas .dgp: alternan su propio estado
         const mk=(active)=>`flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:${active?'#FAF8F5':'none'};cursor:pointer;position:relative;font-family:inherit;color:${active?'#9B2247':'#9A958E'}`;
-        t[2].onClick = () => this.setState({ anaOpen: !S.anaOpen, mobilePanel:null });
+        t[2].onClick = this.toggleAnalysisPanel;
         t[2].style = mk(S.anaOpen);
         t[2].badge = (S.analysis.ranKeys||[]).length ? '●' : '';
-        t[4].onClick = () => this.setState({ legendOn: !S.legendOn, mobilePanel:null });
+        t[4].onClick = () => this.setState({ legendOn: !S.legendOn, anaOpen:false, menuOpen:null, mobilePanel:null });
         t[4].style = mk(S.legendOn);
         return t;
       })(),
@@ -3307,7 +3501,9 @@ class Component extends DCLogic {
       preMsg: S.blocking ? S.blocking.label : S.bootMsg,
       barOn: !!S.layerBar, barLabel: S.layerBar ? S.layerBar.label : '',
       hasToast: !!S.toast, toast:S.toast,
-      legendOn: S.legendOn,
+      // Mientras el panel de análisis está abierto la leyenda se oculta visualmente para no
+      // empalmarse; reaparece automáticamente al cerrar o ejecutar el análisis.
+      legendOn: S.legendOn && !S.anaOpen,
       // Leyenda dinámica: se arma según las capas encendidas (tensión kV, gerencias con su
       // color institucional, resto de capas activas con conteo y datasets externos).
       legendGroups: (() => {
@@ -3318,7 +3514,7 @@ class Component extends DCLogic {
         // Capas: TODAS (encendidas y apagadas) — clic para prender/apagar, con total de elementos
         const caps=this.LAYERS.filter(c=>!c.analysis || S.layers[c.key].on);
         groups.push({ title:'Capas · clic para encender/apagar', items:caps.map(c=>{ const v=S.layers[c.key]; return { color:v.on?c.color:'#C7C2BA', label:v.label, ...dot, hasCount:v.count>0, count:(v.count||0).toLocaleString('es-MX'), cursor:'pointer', op:v.on?1:.55, onClick:()=>this.toggleLayer(c.key) }; }) });
-        if (S.datasets.length) groups.push({ title:'Datasets externos', items:S.datasets.map(d=>({ color:d.active?d.color:'#C7C2BA', label:d.name, ...dot, hasCount:true, count:String(d.rows.length), cursor:'pointer', op:d.active?1:.55, onClick:()=>this.toggleDataset(d.id) })) });
+        if (S.datasets.length) groups.push({ title:'Datasets externos · zona actual', items:S.datasets.map(d=>({ color:d.active?d.color:'#C7C2BA', label:d.name, ...dot, hasCount:true, count:String(this._datasetRowsForMap(d).length), cursor:'pointer', op:d.active?1:.55, onClick:()=>this.toggleDataset(d.id) })) });
         groups.forEach((g,i)=>{ g.mt = i===0 ? '0' : '12px'; });
         return groups;
       })(),
@@ -3355,7 +3551,7 @@ class Component extends DCLogic {
       // capas — menú desplegable anclado a la barra (icono en el buscador)
       capasStyle: { position:'absolute', zIndex:44, top:'60px', left:'16px', width:'306px', background:'#fff', border:'1.5px solid #E5DFD6', borderRadius:'13px', boxShadow:'0 18px 44px rgba(0,0,0,.18)', display: S.menuOpen==='capas' ? 'block' : 'none', overflow:'hidden', animation:'dgFade .18s ease both' },
       capasOpen: true,
-      onCapasMenuToggle: () => this.setState({ menuOpen: this.state.menuOpen==='capas' ? null : 'capas' }),
+      onCapasMenuToggle: this.toggleLayersMenu,
       onCloseCapas: () => this.setState({ menuOpen:null, mobilePanel:null }),
       capasBtnStyle: 'position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;'+(S.menuOpen==='capas'?'border:1px solid #9B2247;background:#9B2247;color:#fff':'border:1px solid #ECE8E2;background:#fff;color:#6F6B66'),
       capasBadge: this.LAYERS.filter(c=>S.layers[c.key].on).length>0,
@@ -3375,11 +3571,13 @@ class Component extends DCLogic {
       // análisis geoespacial
       ...(() => {
         const A = S.analysis;
-        const anySel = this.LAYERS.some(c => c.analysis && A.sel[c.key]);
+        const hasSelectedLayer = this.LAYERS.some(c => c.analysis && A.sel[c.key]);
+        const hasActiveDataset = S.datasets.some(d=>d.active);
+        const anySel = hasSelectedLayer || hasActiveDataset;
         const ranCount = (!A.stale && A.ranKeys.length) ? A.ranKeys.length : 0;
         return {
           anaOpen: S.anaOpen,
-          onAnaOpenToggle: () => this.setState({ anaOpen: !this.state.anaOpen }),
+          onAnaOpenToggle: this.toggleAnalysisPanel,
           anaBtnStyle: 'position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;'+((S.anaOpen||A.lat)?'border:1px solid #9B2247;background:#9B2247;color:#fff':'border:1px solid #ECE8E2;background:#fff;color:#6F6B66'),
           anaBadge: ranCount>0, anaBadgeCount: String(ranCount),
           natLayers: this.LAYERS.filter(c => c.cat==='Generación y permisos').map(cfg => { const v = S.layers[cfg.key]; return { key:cfg.key, label:v.label, code:v.code, color:v.color, on:v.on, showCount:v.on&&v.count>0, countLabel:(v.count||0).toLocaleString('es-MX'), onToggle:()=>this.toggleLayer(cfg.key) }; }),
@@ -3405,6 +3603,17 @@ class Component extends DCLogic {
           onAnaLatIn: (e)=>this.setState({ analysis:{ ...this.state.analysis, latIn:e.target.value } }),
           onAnaLngIn: (e)=>this.setState({ analysis:{ ...this.state.analysis, lngIn:e.target.value } }),
           onAnaGoCoords: this.anaGoCoords, onAnaPlace: this.anaTogglePlacing, onAnaClear: this.anaClear, onAnaRun: this.anaRun,
+          onAnaChooseDataset:this.onAnaChooseDataset,
+          anaHasDatasets:S.datasets.length>0,
+          anaNoDatasets:S.datasets.length===0,
+          anaDatasets:S.datasets.map(d=>{
+            const visible=this._datasetRowsForMap(d).length;
+            const status=!d.active ? d.rows.length+' filas · inactivo'
+              : d.analysisOnly && A.lat==null ? d.rows.length+' disponibles · se mostrarán al ubicar la zona'
+              : d.analysisOnly ? visible+' dentro de '+A.radiusKm+' km · '+d.rows.length+' disponibles'
+              : visible+' registros activos';
+            return { name:d.name, color:d.active?d.color:'#C7C2BA', active:d.active, status, onToggle:()=>this.toggleDataset(d.id) };
+          }),
           anaRadii: [2,4,5,10,20,50].map(km => { const on = km===A.radiusKm; return { label:km+' km', on, bg:on?'#9B2247':'#fff', fg:on?'#fff':'#6F6B66', border:on?'#9B2247':'#ECE8E2', onPick:()=>this.anaSetRadius(km) }; }),
           anaLayerCats: (() => { const order=[], byCat={}; this.LAYERS.filter(c => c.analysis).forEach(cfg => { const v = S.layers[cfg.key]; const ran = A.ranKeys.includes(cfg.key) && !A.stale && v.on; if (!byCat[cfg.cat]) { byCat[cfg.cat]=[]; order.push(cfg.cat); } byCat[cfg.cat].push({ key:cfg.key, label:cfg.label, code:cfg.code, color:cfg.color, sel:!!A.sel[cfg.key], showCount:ran, countLabel:(v.count||0).toLocaleString('es-MX'), onToggle:()=>this.anaToggleSel(cfg.key) }); }); return order.map(name => ({ name, items:byCat[name] })); })(),
           // Escenarios (presets) — un chip resalta si la selección actual coincide exactamente
@@ -3425,14 +3634,14 @@ class Component extends DCLogic {
       // datasets — menú desplegable anclado a la barra (icono en el buscador)
       datasetsStyle: { position:'absolute', zIndex:44, top:'60px', left:'16px', width:'306px', background:'#fff', border:'1.5px solid #E5DFD6', borderRadius:'13px', boxShadow:'0 18px 44px rgba(0,0,0,.18)', display: S.menuOpen==='datasets' ? 'block' : 'none', overflow:'hidden', animation:'dgFade .18s ease both' },
       datasetsOpen: true,
-      onDatasetsMenuToggle: () => this.setState({ menuOpen: this.state.menuOpen==='datasets' ? null : 'datasets' }),
+      onDatasetsMenuToggle: this.toggleDatasetsMenu,
       onCloseDatasets: () => this.setState({ menuOpen:null, mobilePanel:null }),
       datasetsBtnStyle: 'position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;cursor:pointer;'+(S.menuOpen==='datasets'?'border:1px solid #1E9CB8;background:#1E9CB8;color:#fff':'border:1px solid #ECE8E2;background:#fff;color:#6F6B66'),
       datasetsBadge: S.datasets.length>0,
       datasetsBadgeCount: String(S.datasets.length),
       onOpenConnect:this.onOpenConnect,
       hasDatasets: S.datasets.length>0, noDatasets: S.datasets.length===0,
-      datasetsList: S.datasets.map(d => ({ id:d.id, name:d.name, color:d.color, type:d.type.toUpperCase(), typeColor: d.type==='json'?'#1E9CB8':d.type==='csv'?'#0E8A6E':'#E0A12E', meta:`${d.rows.length} filas · llave: ${d.keyField} → ${L[d.target].label}`, active:d.active, activeLabel: d.active?'Activo en el mapa':'Inactivo', onToggle:()=>this.toggleDataset(d.id), onRemove:()=>this.removeDataset(d.id) })),
+      datasetsList: S.datasets.map(d => { const visible=this._datasetRowsForMap(d).length; return { id:d.id, name:d.name, color:d.color, type:d.type.toUpperCase(), typeColor: d.type==='json'?'#1E9CB8':d.type==='csv'?'#0E8A6E':'#E0A12E', meta:`${d.rows.length} filas · llave: ${d.keyField} → ${L[d.target].label}`, active:d.active, activeLabel: d.active?(d.analysisOnly?(S.analysis.lat==null?'Listo · esperando ubicación':visible+' dentro de '+S.analysis.radiusKm+' km'):'Activo en el mapa'):'Inactivo', onToggle:()=>this.toggleDataset(d.id), onRemove:()=>this.removeDataset(d.id) }; }),
 
       // detalle — barra lateral derecha en desktop (el CSS móvil .dgp la convierte en hoja inferior)
       detalleStyle: (() => { const hid=S.collapsed.detalle; const st={ position:'absolute', zIndex:22, top:0, right:0, bottom:0, width:'320px', background:'#fff', borderLeft:'1px solid #ECE8E2', boxShadow:'-10px 0 28px rgba(0,0,0,.08)', display:'flex', flexDirection:'column', overflow:'hidden', transition:'transform .32s cubic-bezier(.2,.7,.2,1)', transform: hid?'translateX(100%)':'translateX(0)' }; return st; })(),

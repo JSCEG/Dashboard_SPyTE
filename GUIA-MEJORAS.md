@@ -11,7 +11,7 @@ Guía para saber **dónde y cómo operar cambios** en `Dashboard Geoespacial.dc.
 | Zona | Qué es | Buscar en el archivo |
 |---|---|---|
 | `<helmet>` | Fuentes, Leaflet, CSS responsivo (breakpoints 1180 / 1080 / 900 / 820 px) | `@media (max-width` |
-| Header | Logo, buscador global, selector de mapa base, Actualizar / Reiniciar / Exportar | `class="dg-header"` |
+| Header | Logo, buscador global, selector de mapa base, Actualizar / Nuevo análisis / Exportar | `class="dg-header"` |
 | Toolbar del mapa | Combos Entidad / Gerencia / Tecnología, Capas, Datasets, Análisis, medir/dibujar | `class="dg-toolbar"` |
 | Menú Capas | Dropdown de capas por categoría | `MENÚ: Capas disponibles` |
 | Menú Datasets | Conector Sheets/CSV/JSON (mock) | `MENÚ: Datasets externos` |
@@ -31,7 +31,7 @@ Guía para saber **dónde y cómo operar cambios** en `Dashboard Geoespacial.dc.
 | Métricas contextuales | cada `_select*` adjunta `sel.metrics`; `renderVals` usa `S.selected.metrics` o el resumen del ámbito (`_recompute`) |
 | Buscador | `_searchIndex` (índice por capas/datasets activos, caché → `_invalidateSearch()`), `_suggestions`, `onSearchKey` |
 | Geocodificador | `_geocode` (Nominatim `countrycodes=mx`), `anaDirSearch/anaDirPick` (menú análisis), `_searchAddress` (respaldo del header) |
-| Análisis geoespacial | `_anaPlace` (valida dentro de México), `anaTogglePlacing`, `anaGoCoords`, `anaSetRadius`, `anaApplyPreset` + `ANA_PRESETS`, `anaRun` (recorta features al radio y arma resumen por tipo en el panel detalle), `anaClear` |
+| Análisis geoespacial | `_anaPlace` (valida dentro de México y enfoca el radio), `_datasetRowsForMap` (datasets territoriales sólo dentro de la zona), `anaTogglePlacing`, `anaGoCoords`, `anaSetRadius`, `anaApplyPreset` + `ANA_PRESETS`, `anaRun`, `anaClear`, `onReset` (nuevo análisis completo) |
 | Filtros | `onFiltroEnt/Ger/Tec` → `_applyFilters`; auto-capas `_ensureAuto/_revertAuto` |
 | Leyenda | `legendGroups` en `renderVals` (kV, gerencias, capas activas, datasets) |
 | Exportación | `_drawOverlays` (PNG con leyenda/métricas/detalle), PDF, Excel |
@@ -57,6 +57,9 @@ Guía para saber **dónde y cómo operar cambios** en `Dashboard Geoespacial.dc.
 - [x] Leyenda dinámica según capas activas (ya existía; documentada aquí).
 - [x] Responsivo: colapso progresivo del header (1180/1080/900), menú análisis como hoja inferior en móvil (≤820px).
 - [x] Navegación restringida a **México**: zoom mínimo 5 y límites rígidos para impedir desplazarse por el resto del mundo.
+- [x] Flujo integrado **dataset + ubicación**: la fuente se elige desde Análisis y Particulares no dibuja sus 70 registros nacionales; sólo materializa los proyectos dentro del radio seleccionado.
+- [x] Paneles sin empalme: Análisis cierra menús/detalle y oculta temporalmente la leyenda; al ejecutar, cierra Análisis y abre el resumen.
+- [x] Botón **Nuevo análisis**: elimina datasets, marcadores, círculo, resultados, filtros y herramientas; restaura mapa color, zoom nacional y sólo Gerencias.
 
 ### Pendientes / siguientes pasos sugeridos
 - [x] Leyenda accesible en móvil — pestaña "Leyenda" en la tabbar (alterna `legendOn`).
@@ -75,6 +78,8 @@ Guía para saber **dónde y cómo operar cambios** en `Dashboard Geoespacial.dc.
 - Barra de controles ya **no flota** al centro: es una franja completa pegada al header (scroll horizontal si no cabe) — el mapa gana toda la vista. Los menús Capas/Datasets/Análisis anclan a `top:60px`.
 - **Dibujo/medición arreglados**: mientras hay un trazo activo (`this._handler`), los clics NO seleccionan elementos ni mueven la zona de análisis (guardas en `_onMapClick` y `_select*`); el doble clic que cierra un trazo ya no hace zoom (`doubleClickZoom` se suspende durante el trazo).
 - **Exportaciones**: nueva fuente común `_anaRows()` (zona, radio, coordenadas y conteos por capa del análisis) → hoja "Análisis de zona" en Excel, sección "Análisis de zona" en PDF carta; archivos con fecha en el nombre.
+- **2ª convocatoria · Particulares**: cruza la base con la pestaña `Minutas` por folio, conserva sólo la decisión más reciente de cada proyecto y muestra únicamente los que están en `Continúa`. El botón **Actualizar datos** vuelve a consultar ambas pestañas sin caché.
+- **Flujo territorial de Particulares**: el catálogo la marca `analysisOnly`; al vincularla vuelve al panel Análisis con 70 disponibles y cero marcadores nacionales. Al ubicar la zona, mapa, métricas, buscador y leyenda usan sólo los registros dentro del radio.
 
 ## 3. Auditoría de fuentes (2026-07)
 Verificación en vivo de las 23 URLs de `LAYERS`/`SRC` contra el CDN:
